@@ -2,6 +2,15 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-05: resultados dos emuladores (Android 11, 12, 13, 14 e 15)
+
+Resultado idêntico nas cinco versões:
+
+- **Opções do desenvolvedor e depuração USB:** o app lê corretamente. Em aparelho novo a chave das opções do desenvolvedor nem existe; o leitor passou a tratar isso como "desligada".
+- **Depuração sem fio:** o Android **não bloqueou** a leitura da chave oculta `adb_wifi_enabled` em nenhuma versão. Porém o emulador desfaz o "ligado" na hora (sem Wi-Fi real), então só lemos o valor 0. Falta ver o valor 1 num celular de verdade.
+- **Observador em tempo real:** recebeu os avisos das opções do desenvolvedor e da depuração sem fio (ligou e desligou), mesmo quando a mudança durou menos de meio segundo. É a melhor notícia da PoC: o desenho da etapa 1 com ContentObserver se sustenta.
+- **Acessibilidade:** `Settings.Secure` mostrou o serviço falso na hora, com nome do app. `AccessibilityManager` devolveu lista vazia mesmo após 10 s. Hipótese: o sistema não chegou a ligar o serviço do APK de teste. Decisão provisória: usar `Settings.Secure` como fonte principal.
+
 ## 2026-12-05: sessão 1
 
 - Escrita a especificação (`docs/ESPECIFICACAO.md`) e o rascunho do modelo de ameaças.

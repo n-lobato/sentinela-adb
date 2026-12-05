@@ -20,10 +20,10 @@ class LeitorDeEstado(private val context: Context) {
 
     fun ler(): EstadoDispositivo = EstadoDispositivo(
         momento = System.currentTimeMillis(),
-        opcoesDesenvolvedor = lerGlobal(Settings.Global.DEVELOPMENT_SETTINGS_ENABLED),
+        opcoesDesenvolvedor = lerGlobal(Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, ausenteSignificaDesligada = true),
         depuracaoUsb = lerGlobal(Settings.Global.ADB_ENABLED),
         depuracaoSemFio = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            lerGlobal(CHAVE_ADB_WIFI)
+            lerGlobal(CHAVE_ADB_WIFI, ausenteSignificaDesligada = true)
         } else {
             Leitura.Falha("A depuração sem fio só existe a partir do Android 11")
         },
@@ -32,15 +32,23 @@ class LeitorDeEstado(private val context: Context) {
         servicosPorManager = lerServicosPorManager(),
     )
 
-    private fun lerGlobal(chave: String): Leitura<Boolean> =
-        interpretar(chave) { Settings.Global.getString(resolver, chave) }
+    /**
+     * Em aparelhos onde a opção nunca foi ligada, a chave simplesmente não existe.
+     * Os testes em emulador (Android 11 a 15) mostraram isso para as opções do desenvolvedor.
+     */
+    private fun lerGlobal(chave: String, ausenteSignificaDesligada: Boolean = false): Leitura<Boolean> =
+        interpretar(chave, ausenteSignificaDesligada) { Settings.Global.getString(resolver, chave) }
 
     private fun lerSecure(chave: String): Leitura<Boolean> =
         interpretar(chave) { Settings.Secure.getString(resolver, chave) }
 
-    private fun interpretar(chave: String, leitura: () -> String?): Leitura<Boolean> = try {
+    private fun interpretar(
+        chave: String,
+        ausenteSignificaDesligada: Boolean = false,
+        leitura: () -> String?,
+    ): Leitura<Boolean> = try {
         when (val bruto = leitura()) {
-            null -> Leitura.Falha("Chave '$chave' ausente (pode nunca ter sido ativada neste aparelho)")
+            null -> if (ausenteSignificaDesligada) Leitura.Ok(false) else Leitura.Falha("Chave '$chave' ausente (pode nunca ter sido ativada neste aparelho)")
             else -> bruto.trim().toIntOrNull()
                 ?.let { Leitura.Ok(it != 0) }
                 ?: Leitura.Falha("Valor inesperado em '$chave': \"$bruto\"")

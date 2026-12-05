@@ -6,49 +6,49 @@
       "id": "F01",
       "descricao": "Ler se as Opções do desenvolvedor estão ligadas",
       "criterio_de_aceite": "O valor na tela muda ao ligar e desligar as Opções do desenvolvedor no aparelho real",
-      "status": "codificado, falta testar no aparelho"
+      "status": "aprovado nos emuladores 11 a 15; falta aparelho real"
     },
     {
       "id": "F02",
       "descricao": "Ler se a depuração USB está ligada",
       "criterio_de_aceite": "O valor na tela acompanha o interruptor de Depuração USB",
-      "status": "codificado, falta testar no aparelho"
+      "status": "aprovado nos emuladores 11 a 15; falta aparelho real"
     },
     {
       "id": "F03",
       "descricao": "Ler se a depuração sem fio está ligada (Android 11+)",
       "criterio_de_aceite": "Ou o valor acompanha o interruptor, ou a tela mostra o motivo exato do bloqueio. Os dois resultados respondem à pergunta da PoC",
-      "status": "codificado, falta testar no aparelho"
+      "status": "parcial: leitura não é bloqueada (11 a 15), mas o emulador desliga a chave na hora; falta ver o valor LIGADA no aparelho real"
     },
     {
       "id": "F04",
       "descricao": "Listar serviços de Acessibilidade ativos por duas vias (Settings.Secure e AccessibilityManager)",
       "criterio_de_aceite": "Ao ativar o Menu de acessibilidade, ele aparece nas duas listas com nome do app; ao desativar, some",
-      "status": "codificado, falta testar no aparelho"
+      "status": "parcial: Settings.Secure detecta o serviço em 11 a 15; AccessibilityManager devolveu lista vazia em todos"
     },
     {
       "id": "F05",
       "descricao": "Registrar mudanças em tempo real enquanto o app está aberto (ContentObserver)",
       "criterio_de_aceite": "Cada mudança feita nas configurações gera uma linha com horário no registro ao voltar ao app",
-      "status": "codificado, falta testar no aparelho"
+      "status": "aprovado nos emuladores 11 a 15 (inclusive para a chave da depuração sem fio)"
     },
     {
       "id": "F06",
       "descricao": "Copiar relatório em texto com as leituras e o registro",
       "criterio_de_aceite": "O texto colado contém versão do Android, fabricante, todas as leituras e o registro",
-      "status": "codificado, falta testar no aparelho"
+      "status": "aprovado nos emuladores 11 a 15"
     },
     {
       "id": "F07",
       "descricao": "Build automático do APK no GitHub Actions",
       "criterio_de_aceite": "O workflow termina verde e publica o app-debug.apk como artefato",
-      "status": "codificado, falta rodar no GitHub"
+      "status": "aprovado"
     },
     {
       "id": "F08",
       "descricao": "Testes automáticos em emuladores Android 11, 12, 13, 14 e 15 (GitHub Actions)",
       "criterio_de_aceite": "O workflow 'Testes em emuladores' termina verde nas cinco versões e o resumo mostra o resultado de F03 (lido ou bloqueado)",
-      "status": "codificado, falta rodar no GitHub"
+      "status": "aprovado (5 de 5 versões verdes)"
     },
     {
       "id": "F09",
