@@ -1,0 +1,95 @@
+package io.github.nlobato.sentinela
+
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import android.os.Bundle
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.nlobato.sentinela.monitor.LeitorDeEstado
+import io.github.nlobato.sentinela.monitor.ObservadorDeConfiguracoes
+import io.github.nlobato.sentinela.monitor.Relatorio
+import io.github.nlobato.sentinela.ui.TelaProvaDeConceito
+
+class MainActivity : ComponentActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        val leitor = LeitorDeEstado(applicationContext)
+
+        setContent {
+            MaterialTheme {
+                var estado by remember { mutableStateOf(leitor.ler()) }
+                val registro = remember { mutableStateListOf<String>() }
+                var falhasObservador by remember { mutableStateOf(emptyList<String>()) }
+
+                // Observa as configurações enquanto a tela existe.
+                DisposableEffect(Unit) {
+                    val observador = ObservadorDeConfiguracoes(contentResolver) { nome ->
+                        estado = leitor.ler()
+                        registro.add(0, "${Relatorio.hora(System.currentTimeMillis())}  $nome mudou")
+                    }
+                    falhasObservador = observador.iniciar()
+                    onDispose { observador.parar() }
+                }
+
+                // Relê ao voltar das Configurações, caso alguma notificação não tenha chegado.
+                LifecycleResumeEffect(Unit) {
+                    estado = leitor.ler()
+                    onPauseOrDispose { }
+                }
+
+                Scaffold { preenchimento ->
+                    TelaProvaDeConceito(
+                        estado = estado,
+                        registro = registro,
+                        falhasObservador = falhasObservador,
+                        preenchimento = preenchimento,
+                        aoAtualizar = { estado = leitor.ler() },
+                        aoCopiarRelatorio = {
+                            copiar(Relatorio.texto(estado, registro, falhasObservador, versaoDoApp()))
+                        },
+                        aoAbrirDesenvolvedor = { abrir(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) },
+                        aoAbrirAcessibilidade = { abrir(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
+                    )
+                }
+            }
+        }
+    }
+
+    private fun versaoDoApp(): String = try {
+        @Suppress("DEPRECATION")
+        packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
+    } catch (e: Exception) {
+        "?"
+    }
+
+    private fun copiar(texto: String) {
+        val clipboard = getSystemService(ClipboardManager::class.java)
+        clipboard?.setPrimaryClip(ClipData.newPlainText("Relatório SentinelaADB", texto))
+        Toast.makeText(this, "Relatório copiado", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun abrir(acao: String) {
+        try {
+            startActivity(Intent(acao))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, "Esta tela não existe neste aparelho", Toast.LENGTH_LONG).show()
+        }
+    }
+}

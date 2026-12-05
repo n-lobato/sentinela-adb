@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Escudo -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 L78,37 L78,54 C78,68 67,78 54,82 C41,78 30,68 30,54 L30,37 Z" />
+    <!-- Ponto de exclamação -->
+    <path
+        android:fillColor="#1B4D3E"
+        android:pathData="M51,40 L57,40 L56,60 L52,60 Z M54,64 C55.7,64 57,65.3 57,67 C57,68.7 55.7,70 54,70 C52.3,70 51,68.7 51,67 C51,65.3 52.3,64 54,64 Z" />
+</vector>
