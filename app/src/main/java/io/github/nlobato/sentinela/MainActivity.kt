@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.nlobato.sentinela.monitor.Classificador
+import io.github.nlobato.sentinela.monitor.Comparador
 import io.github.nlobato.sentinela.monitor.LeitorDeEstado
 import io.github.nlobato.sentinela.monitor.Leitura
 import io.github.nlobato.sentinela.monitor.ListaPermitida
@@ -53,9 +54,13 @@ class MainActivity : ComponentActivity() {
 
                 // Observa as configurações enquanto a tela existe.
                 DisposableEffect(Unit) {
-                    val observador = ObservadorDeConfiguracoes(contentResolver) { nome ->
-                        estado = leitor.ler()
-                        registro.add(0, "${Relatorio.hora(System.currentTimeMillis())}  $nome mudou")
+                    // E1-05: cada aviso relê o estado e só registra o que mudou de verdade.
+                    val observador = ObservadorDeConfiguracoes(contentResolver) { _ ->
+                        val novo = leitor.ler()
+                        val mudancas = Comparador.diferencas(estado, novo)
+                        estado = novo
+                        val hora = Relatorio.hora(novo.momento)
+                        mudancas.forEach { registro.add(0, "$hora  ${it.descrever()}") }
                     }
                     falhasObservador = observador.iniciar()
                     onDispose { observador.parar() }
@@ -63,7 +68,11 @@ class MainActivity : ComponentActivity() {
 
                 // Relê ao voltar das Configurações, caso alguma notificação não tenha chegado.
                 LifecycleResumeEffect(Unit) {
-                    estado = leitor.ler()
+                    val novo = leitor.ler()
+                    val mudancas = Comparador.diferencas(estado, novo)
+                    estado = novo
+                    val hora = Relatorio.hora(novo.momento)
+                    mudancas.forEach { registro.add(0, "$hora  ${it.descrever()} (percebido ao voltar)") }
                     onPauseOrDispose { }
                 }
 
