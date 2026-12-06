@@ -73,6 +73,12 @@
       "descricao": "Teste F04 confere as duas vias de Acessibilidade; causa da lista vazia no emulador identificada",
       "criterio_de_aceite": "Matriz de emuladores verde exigindo o serviço falso no AccessibilityManager e conjuntos iguais nas duas vias",
       "status": "aprovado (PR #1, 5 de 5 versões; serviço aparece em 500 ms)"
+    },
+    {
+      "id": "E1-04",
+      "descricao": "Lista permitida com configuração inicial (sistema aceito, instalados pelo usuário confirmados um por um)",
+      "criterio_de_aceite": "Serviço fora da lista é marcado como novo; depois de aceito, não é mais; serviço instalado pelo usuário não entra sozinho na proposta",
+      "status": "codificado; testes unitários e instrumentados no PR"
     }
   ]
 }

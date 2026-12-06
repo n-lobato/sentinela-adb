@@ -19,13 +19,15 @@ Um item por vez. Cada um só começa quando o anterior cumprir o critério de ac
 | E1-01 | Normalizar componentes de Acessibilidade (`ComponentName`), para que a forma curta e a completa sejam o mesmo serviço | O Menu de acessibilidade aparece como **um** serviço igual nas duas vias | teste unitário com as duas strings do relatório do G7 Power |
 | E1-02 | Mostrar o nome do serviço como nas Configurações, não o nome do pacote | O relatório do G7 Power mostra "Menu de acessibilidade" | aparelho real |
 | E1-03 | Corrigir o teste F04 com a normalização e investigar por que o serviço falso não aparece no `AccessibilityManager` do emulador | F04 passa a conferir as duas vias, ou documenta o motivo de não conseguir | matriz de emuladores verde |
-| E1-04 | Lista permitida guardada no aparelho (Room). Na primeira abertura, o app registra os serviços que já existem como "linha de base" e pede confirmação | Ao ativar um serviço fora da lista, ele é marcado como novo; os da linha de base não | teste instrumentado com o serviço falso |
+| E1-04 | Lista permitida guardada no aparelho (preferências privadas do app; ver nota abaixo). Na primeira abertura, o app registra os serviços que já existem como "linha de base" e pede confirmação | Ao ativar um serviço fora da lista, ele é marcado como novo; os da linha de base não | teste instrumentado com o serviço falso |
 | E1-05 | Agrupar avisos próximos (janela de cerca de 2 segundos) e comparar com o último estado antes de alertar | Uma ação nas Configurações gera **um** registro, não dois ou quatro | teste instrumentado (ligar/desligar por shell) e aparelho real |
 | E1-06 | Serviço em primeiro plano com o observador, notificação fixa discreta e reinício ao ligar o celular | Com o app fechado e a tela apagada por 30 minutos, ligar a Depuração por Wi-Fi ainda gera alerta | aparelho real |
 | E1-07 | Notificação de alerta com atalho para a tela certa das Configurações | Tocar no alerta abre a Depuração por Wi-Fi ou a lista de Acessibilidade | aparelho real |
 | E1-08 | Histórico local de eventos (Room), visível na tela principal | Os alertas das últimas 24 h aparecem com horário, mesmo depois de reiniciar o celular | aparelho real |
 | E1-09 | Verificação periódica (WorkManager, 15 min) como rede de segurança, que relê o estado e religa o serviço se ele tiver morrido | Matar o processo pelo sistema e esperar: o serviço volta e uma mudança feita nesse intervalo aparece no histórico | aparelho real |
 | E1-10 | Assinatura de release com chave guardada nos Secrets do GitHub | Uma versão nova instala **por cima** da anterior, sem desinstalar | aparelho real |
+
+**Nota sobre o E1-04 (6/12/2026):** o plano previa o Room. Como a lista é só um conjunto pequeno de nomes, foram usadas as preferências privadas do Android, que ficam no aparelho e fora do backup. O Room entra no E1-08 (histórico), onde há consultas por data.
 
 ## Pontos técnicos a confirmar antes de codificar
 

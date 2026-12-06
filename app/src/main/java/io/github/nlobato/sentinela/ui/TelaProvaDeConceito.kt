@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.nlobato.sentinela.monitor.Classificacao
 import io.github.nlobato.sentinela.monitor.EstadoDispositivo
+import io.github.nlobato.sentinela.monitor.PropostaInicial
 import io.github.nlobato.sentinela.monitor.Leitura
 import io.github.nlobato.sentinela.monitor.Relatorio
 import io.github.nlobato.sentinela.monitor.ServicoAcessibilidade
@@ -32,6 +34,13 @@ fun TelaProvaDeConceito(
     aoCopiarRelatorio: () -> Unit,
     aoAbrirDesenvolvedor: () -> Unit,
     aoAbrirAcessibilidade: () -> Unit,
+    listaConfigurada: Boolean,
+    proposta: PropostaInicial,
+    classificacao: Classificacao,
+    aoConcluirConfiguracao: (Set<String>) -> Unit,
+    aoAceitar: (String) -> Unit,
+    aoRemover: (String) -> Unit,
+    aoRefazerConfiguracao: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.padding(preenchimento),
@@ -45,6 +54,14 @@ fun TelaProvaDeConceito(
                     "Prova de conceito. Última leitura: ${Relatorio.hora(estado.momento)}",
                     style = MaterialTheme.typography.bodySmall,
                 )
+            }
+        }
+
+        item {
+            if (listaConfigurada) {
+                CartaoListaPermitida(classificacao, aoAceitar, aoRemover, aoRefazerConfiguracao)
+            } else {
+                CartaoConfiguracaoInicial(proposta, aoConcluirConfiguracao)
             }
         }
 

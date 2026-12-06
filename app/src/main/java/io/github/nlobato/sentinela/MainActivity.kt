@@ -20,7 +20,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.nlobato.sentinela.monitor.Classificador
 import io.github.nlobato.sentinela.monitor.LeitorDeEstado
+import io.github.nlobato.sentinela.monitor.Leitura
+import io.github.nlobato.sentinela.monitor.ListaPermitida
 import io.github.nlobato.sentinela.monitor.ObservadorDeConfiguracoes
 import io.github.nlobato.sentinela.monitor.Relatorio
 import io.github.nlobato.sentinela.ui.TelaProvaDeConceito
@@ -32,12 +35,21 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val leitor = LeitorDeEstado(applicationContext)
+        val lista = ListaPermitida(applicationContext)
 
         setContent {
             MaterialTheme {
                 var estado by remember { mutableStateOf(leitor.ler()) }
                 val registro = remember { mutableStateListOf<String>() }
                 var falhasObservador by remember { mutableStateOf(emptyList<String>()) }
+                var listaConfigurada by remember { mutableStateOf(lista.configurada()) }
+                var permitidos by remember { mutableStateOf(lista.componentes()) }
+
+                // Fonte principal: Settings.Secure; se falhar, o AccessibilityManager.
+                val ativos = (estado.servicosPorSettings as? Leitura.Ok)?.valor
+                    ?: (estado.servicosPorManager as? Leitura.Ok)?.valor
+                    ?: emptyList()
+                val classificacao = Classificador.classificar(ativos, permitidos)
 
                 // Observa as configurações enquanto a tela existe.
                 DisposableEffect(Unit) {
@@ -63,10 +75,37 @@ class MainActivity : ComponentActivity() {
                         preenchimento = preenchimento,
                         aoAtualizar = { estado = leitor.ler() },
                         aoCopiarRelatorio = {
-                            copiar(Relatorio.texto(estado, registro, falhasObservador, versaoDoApp()))
+                            copiar(
+                                Relatorio.texto(
+                                    estado, registro, falhasObservador, versaoDoApp(),
+                                    listaConfigurada = listaConfigurada,
+                                    classificacao = classificacao,
+                                ),
+                            )
                         },
                         aoAbrirDesenvolvedor = { abrir(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) },
                         aoAbrirAcessibilidade = { abrir(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
+                        listaConfigurada = listaConfigurada,
+                        proposta = Classificador.propostaInicial(ativos),
+                        classificacao = classificacao,
+                        aoConcluirConfiguracao = { aceitos ->
+                            lista.concluirConfiguracao(aceitos)
+                            permitidos = lista.componentes()
+                            listaConfigurada = true
+                        },
+                        aoAceitar = { componente ->
+                            lista.aceitar(componente)
+                            permitidos = lista.componentes()
+                        },
+                        aoRemover = { componente ->
+                            lista.remover(componente)
+                            permitidos = lista.componentes()
+                        },
+                        aoRefazerConfiguracao = {
+                            lista.limpar()
+                            permitidos = emptySet()
+                            listaConfigurada = false
+                        },
                     )
                 }
             }

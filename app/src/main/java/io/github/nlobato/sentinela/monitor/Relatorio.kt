@@ -16,8 +16,10 @@ object Relatorio {
         registro: List<String>,
         falhasObservador: List<String>,
         versaoApp: String,
+        listaConfigurada: Boolean? = null,
+        classificacao: Classificacao? = null,
     ): String = buildString {
-        appendLine("SentinelaADB $versaoApp: relatório da prova de conceito")
+        appendLine("SentinelaADB $versaoApp: relatório")
         appendLine("Gerado em: ${hora(estado.momento)}")
         appendLine("Aparelho: ${Build.MANUFACTURER} ${Build.MODEL}")
         appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
@@ -34,6 +36,17 @@ object Relatorio {
         appendLine("[Serviços de Acessibilidade via AccessibilityManager]")
         appendServicos(estado.servicosPorManager)
         appendLine()
+        if (listaConfigurada != null) {
+            appendLine("[Lista permitida]")
+            if (!listaConfigurada) {
+                appendLine("Ainda não configurada")
+            } else if (classificacao != null) {
+                appendLine("Permitidos ativos: ${classificacao.permitidos.size}")
+                if (classificacao.novos.isEmpty()) appendLine("Fora da lista: nenhum")
+                else classificacao.novos.forEach { appendLine("FORA DA LISTA: ${descrever(it)}") }
+            }
+            appendLine()
+        }
         appendLine("[Observador em tempo real]")
         if (falhasObservador.isEmpty()) appendLine("Todos os alvos registrados")
         else falhasObservador.forEach { appendLine("Falhou: $it") }
