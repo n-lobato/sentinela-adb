@@ -18,7 +18,9 @@ App malicioso instalado fora da Google Play (sideload), disfarçado de app legí
 | D. Depuração sem fio | malware liga e lê o código de pareamento | **Talvez.** Depende de o Android permitir ler `adb_wifi_enabled` (PoC vai responder). |
 | E. Shell pelo ADB | malware tem uid de shell | **Não de forma confiável.** O malware pode encerrar ou desativar o SentinelaADB e apagar notificações. |
 
-Entre B e E podem passar segundos. Por isso a etapa 1 depende de aviso em tempo real (ContentObserver em serviço de primeiro plano), e não só de checagem periódica.
+Entre B e E podem passar segundos.
+
+**Desligamento pela própria interface (achado em 6/12/2026):** a partir do Android 13, o painel "Apps ativos" tem um botão "Parar" para cada serviço em primeiro plano. Um malware com Acessibilidade (fase B) pode abrir esse painel e tocar em "Parar", sem precisar do shell. Defesa prevista no E1-09: tratar o interruptor dentro do app como a única forma "oficial" de desligar a vigia; qualquer outra interrupção gera aviso e religamento. Por isso a etapa 1 depende de aviso em tempo real (ContentObserver em serviço de primeiro plano), e não só de checagem periódica.
 
 ## Premissas
 

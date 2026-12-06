@@ -2,6 +2,13 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-06: E1-06 aprovado no aparelho real (v0.5.0-dev, PR #4)
+
+- Hipótese do congelamento confirmada: com a vigia ligada e o app fora da tela por mais de 4 horas, as mudanças foram registradas no segundo em que aconteceram, sem "percebido ao voltar".
+- Ao ativar a Depuração por Wi-Fi, o registro mostrou ligada, desligada e ligada em 2 segundos. Explicação provável: o Android desliga a opção enquanto pede "Permitir depuração nesta rede?". Uma janela de tempo (desenho original do E1-05) teria escondido essa sequência.
+- Após reiniciar o celular, o aviso "SentinelaADB está vigiando" voltou sozinho.
+- Achado de segurança: o painel "Apps ativos" do Android 13+ tem um botão "Parar". Um malware com Acessibilidade pode tocá-lo. Registrado no modelo de ameaças; tratar no E1-09.
+
 ## 2026-12-06: E1-05 aprovado no aparelho real (v0.4.0-dev, PR #3)
 
 - Uma linha por ação, com o novo estado e o nome do serviço. Os pares repetidos sumiram.

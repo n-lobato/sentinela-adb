@@ -90,7 +90,7 @@
       "id": "E1-06",
       "descricao": "Vigia em segundo plano: serviço em primeiro plano (specialUse) com o observador, aviso fixo, religa no boot e após atualização",
       "criterio_de_aceite": "Com o app fechado por 30 min, mudanças registradas na hora, sem 'percebido ao voltar'; após reiniciar o celular, a vigia volta sozinha",
-      "status": "codificado; teste instrumentado no PR"
+      "status": "aprovado (emuladores 11 a 15 e G7 Power: mudanças registradas na hora após mais de 4 h fora da tela; vigia volta sozinha após reiniciar)"
     }
   ]
 }
