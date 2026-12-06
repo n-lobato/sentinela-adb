@@ -91,6 +91,12 @@
       "descricao": "Vigia em segundo plano: serviço em primeiro plano (specialUse) com o observador, aviso fixo, religa no boot e após atualização",
       "criterio_de_aceite": "Com o app fechado por 30 min, mudanças registradas na hora, sem 'percebido ao voltar'; após reiniciar o celular, a vigia volta sozinha",
       "status": "aprovado (emuladores 11 a 15 e G7 Power: mudanças registradas na hora após mais de 4 h fora da tela; vigia volta sozinha após reiniciar)"
+    },
+    {
+      "id": "E1-07",
+      "descricao": "Notificações de alerta: alta para Depuração por Wi-Fi e serviço fora da lista; normal e silenciável para opções do desenvolvedor e depuração USB; toque abre a tela certa das Configurações",
+      "criterio_de_aceite": "Com a vigia ligada e o app fechado, cada 'ataque' gera o alerta certo; desligar não alerta; item silenciado não alerta; tocar no alerta abre a tela certa",
+      "status": "codificado; testes unitários e instrumentados no PR"
     }
   ]
 }

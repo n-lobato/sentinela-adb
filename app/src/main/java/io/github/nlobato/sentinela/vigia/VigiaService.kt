@@ -16,7 +16,6 @@ import io.github.nlobato.sentinela.MainActivity
 import io.github.nlobato.sentinela.R
 import io.github.nlobato.sentinela.monitor.LeitorDeEstado
 import io.github.nlobato.sentinela.monitor.ObservadorDeConfiguracoes
-import io.github.nlobato.sentinela.monitor.Vigilancia
 
 /**
  * E1-06: serviço em primeiro plano que mantém o observador vivo com o app fora da tela.
@@ -65,8 +64,8 @@ class VigiaService : Service() {
         )
 
         val leitor = LeitorDeEstado(applicationContext)
-        Vigilancia.atualizar(leitor)
-        observador = ObservadorDeConfiguracoes(contentResolver) { Vigilancia.atualizar(leitor) }
+        Verificacao.executar(applicationContext, leitor)
+        observador = ObservadorDeConfiguracoes(contentResolver) { Verificacao.executar(applicationContext, leitor) }
             .also { it.iniciar() }
     }
 

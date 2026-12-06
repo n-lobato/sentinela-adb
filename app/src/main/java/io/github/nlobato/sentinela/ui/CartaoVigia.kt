@@ -9,6 +9,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +17,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun CartaoVigia(ligada: Boolean, aoAlternar: (Boolean) -> Unit) {
+fun CartaoVigia(
+    ligada: Boolean,
+    aoAlternar: (Boolean) -> Unit,
+    silenciados: Int = 0,
+    aoReativarAlertas: () -> Unit = {},
+) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -33,6 +39,14 @@ fun CartaoVigia(ligada: Boolean, aoAlternar: (Boolean) -> Unit) {
                     },
                     style = MaterialTheme.typography.bodySmall,
                 )
+                if (silenciados > 0) {
+                    Text(
+                        "Alertas silenciados: $silenciados",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    TextButton(onClick = aoReativarAlertas) { Text("Reativar todos os alertas") }
+                }
             }
             Switch(checked = ligada, onCheckedChange = aoAlternar)
         }

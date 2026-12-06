@@ -46,6 +46,10 @@
         </service>
 
         <receiver
+            android:name=".vigia.SilenciarReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".vigia.InicioReceiver"
             android:exported="true">
             <intent-filter>

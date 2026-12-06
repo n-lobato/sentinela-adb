@@ -32,7 +32,9 @@ import io.github.nlobato.sentinela.monitor.ObservadorDeConfiguracoes
 import io.github.nlobato.sentinela.monitor.Relatorio
 import io.github.nlobato.sentinela.monitor.Vigilancia
 import io.github.nlobato.sentinela.ui.TelaProvaDeConceito
+import io.github.nlobato.sentinela.vigia.PreferenciasAlertas
 import io.github.nlobato.sentinela.vigia.PreferenciasVigia
+import io.github.nlobato.sentinela.vigia.Verificacao
 import io.github.nlobato.sentinela.vigia.VigiaService
 
 class MainActivity : ComponentActivity() {
@@ -44,9 +46,10 @@ class MainActivity : ComponentActivity() {
         val leitor = LeitorDeEstado(applicationContext)
         val lista = ListaPermitida(applicationContext)
         val prefsVigia = PreferenciasVigia(applicationContext)
+        val prefsAlertas = PreferenciasAlertas(applicationContext)
 
         // Linha de base compartilhada com o serviço de vigia (E1-06).
-        Vigilancia.atualizar(leitor)
+        Verificacao.executar(applicationContext, leitor)
         // Se a vigia estava ligada e o serviço morreu, religa ao abrir o app.
         if (prefsVigia.ligada()) iniciarVigia()
 
@@ -58,6 +61,7 @@ class MainActivity : ComponentActivity() {
                 var listaConfigurada by remember { mutableStateOf(lista.configurada()) }
                 var permitidos by remember { mutableStateOf(lista.componentes()) }
                 var vigiaLigada by remember { mutableStateOf(prefsVigia.ligada()) }
+                var silenciados by remember { mutableStateOf(prefsAlertas.silenciados()) }
 
                 val pedirNotificacao = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestPermission(),
@@ -82,14 +86,15 @@ class MainActivity : ComponentActivity() {
 
                 // Observa as configurações enquanto a tela existe (útil com a vigia desligada).
                 DisposableEffect(Unit) {
-                    val observador = ObservadorDeConfiguracoes(contentResolver) { Vigilancia.atualizar(leitor) }
+                    val observador = ObservadorDeConfiguracoes(contentResolver) { Verificacao.executar(applicationContext, leitor) }
                     falhasObservador = observador.iniciar()
                     onDispose { observador.parar() }
                 }
 
                 // Relê ao voltar: se algo só for percebido aqui, a vigia não estava funcionando.
                 LifecycleResumeEffect(Unit) {
-                    Vigilancia.atualizar(leitor, " (percebido ao voltar)")
+                    Verificacao.executar(applicationContext, leitor, " (percebido ao voltar)")
+                    silenciados = prefsAlertas.silenciados()
                     onPauseOrDispose { }
                 }
 
@@ -99,7 +104,7 @@ class MainActivity : ComponentActivity() {
                         registro = registro,
                         falhasObservador = falhasObservador,
                         preenchimento = preenchimento,
-                        aoAtualizar = { Vigilancia.atualizar(leitor) },
+                        aoAtualizar = { Verificacao.executar(applicationContext, leitor) },
                         aoCopiarRelatorio = {
                             copiar(
                                 Relatorio.texto(
@@ -107,6 +112,7 @@ class MainActivity : ComponentActivity() {
                                     listaConfigurada = listaConfigurada,
                                     classificacao = classificacao,
                                     vigiaLigada = vigiaLigada,
+                                    silenciados = silenciados.map { it.name },
                                 ),
                             )
                         },
@@ -134,6 +140,11 @@ class MainActivity : ComponentActivity() {
                             listaConfigurada = false
                         },
                         vigiaLigada = vigiaLigada,
+                        silenciados = silenciados.size,
+                        aoReativarAlertas = {
+                            prefsAlertas.reativarTodos()
+                            silenciados = emptySet()
+                        },
                         aoAlternarVigia = { ligar ->
                             if (ligar) {
                                 val precisaPedir = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&

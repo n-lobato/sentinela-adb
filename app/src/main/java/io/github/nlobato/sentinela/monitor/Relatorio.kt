@@ -19,12 +19,14 @@ object Relatorio {
         listaConfigurada: Boolean? = null,
         classificacao: Classificacao? = null,
         vigiaLigada: Boolean? = null,
+        silenciados: List<String>? = null,
     ): String = buildString {
         appendLine("SentinelaADB $versaoApp: relatório")
         appendLine("Gerado em: ${hora(estado.momento)}")
         appendLine("Aparelho: ${Build.MANUFACTURER} ${Build.MODEL}")
         appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         if (vigiaLigada != null) appendLine("Vigia em segundo plano: ${if (vigiaLigada) "LIGADA" else "desligada"}")
+        if (silenciados != null) appendLine("Alertas silenciados: ${if (silenciados.isEmpty()) "nenhum" else silenciados.joinToString()}")
         appendLine()
         appendLine("[Leituras]")
         appendLine("Opções do desenvolvedor: ${descrever(estado.opcoesDesenvolvedor)}")

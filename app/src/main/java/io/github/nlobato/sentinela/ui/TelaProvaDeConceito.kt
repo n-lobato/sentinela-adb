@@ -42,6 +42,8 @@ fun TelaProvaDeConceito(
     aoRemover: (String) -> Unit,
     aoRefazerConfiguracao: () -> Unit,
     vigiaLigada: Boolean,
+    silenciados: Int,
+    aoReativarAlertas: () -> Unit,
     aoAlternarVigia: (Boolean) -> Unit,
 ) {
     LazyColumn(
@@ -59,7 +61,7 @@ fun TelaProvaDeConceito(
             }
         }
 
-        item { CartaoVigia(vigiaLigada, aoAlternarVigia) }
+        item { CartaoVigia(vigiaLigada, aoAlternarVigia, silenciados, aoReativarAlertas) }
 
         item {
             if (listaConfigurada) {
