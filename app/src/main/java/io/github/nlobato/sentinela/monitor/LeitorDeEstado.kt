@@ -1,7 +1,6 @@
 package io.github.nlobato.sentinela.monitor
 
 import android.accessibilityservice.AccessibilityServiceInfo
-import android.content.ComponentName
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -81,9 +80,10 @@ class LeitorDeEstado(private val context: Context) {
         Leitura.Falha("Erro: ${e.javaClass.simpleName}: ${e.message}")
     }
 
-    private fun descrever(componente: String): ServicoAcessibilidade {
-        val pacote = ComponentName.unflattenFromString(componente)?.packageName
-            ?: componente.substringBefore('/')
+    private fun descrever(bruto: String): ServicoAcessibilidade {
+        // Forma completa, para as duas vias do sistema descreverem o mesmo serviço do mesmo jeito.
+        val componente = Componente.normalizar(bruto) ?: bruto
+        val pacote = Componente.pacote(bruto) ?: bruto.substringBefore('/')
         val info: ApplicationInfo? = try {
             @Suppress("DEPRECATION")
             pm.getApplicationInfo(pacote, 0)

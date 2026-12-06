@@ -55,6 +55,12 @@
       "descricao": "Release com APK baixável direto no celular",
       "criterio_de_aceite": "A página de releases tem o arquivo .apk e ele instala no G7 Power (LineageOS 22.2, Android 15)",
       "status": "aprovado: APK instalado no G7 Power pela página de releases"
+    },
+    {
+      "id": "E1-01",
+      "descricao": "Normalizar componentes de Acessibilidade (forma curta e completa são o mesmo serviço)",
+      "criterio_de_aceite": "Teste unitário com os dois textos do G7 Power passa; o relatório mostra o mesmo componente nas duas vias",
+      "status": "codificado; teste unitário no CI"
     }
   ]
 }

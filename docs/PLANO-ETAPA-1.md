@@ -34,11 +34,13 @@ Um item por vez. Cada um só começa quando o anterior cumprir o critério de ac
 - **Permissão de notificação.** Desde o Android 13 é preciso pedir `POST_NOTIFICATIONS` ao usuário.
 - **Bateria.** Medir o consumo no G7 Power por 24 horas com o serviço ativo. O observador não faz consultas periódicas, então a expectativa é de impacto baixo, mas precisa ser medido.
 
-## Decisões que dependem do Nícolas
+## Decisões tomadas (6 de dezembro de 2026)
 
-1. **Linha de base:** aceitar automaticamente os serviços que já existem na primeira abertura, ou pedir que o usuário confirme um por um?
-2. **Opções do desenvolvedor e depuração USB:** alertar sempre, ou só quando a Depuração por Wi-Fi for ligada? Quem usa Shizuku ou faz desenvolvimento receberia alertas toda hora.
-3. **Chave de release (E1-10):** gerar a chave no seu computador e cadastrá-la nos Secrets do repositório. Eu explico o passo a passo, mas a chave não deve passar por mim.
+1. **Linha de base:** na primeira abertura, os serviços de Acessibilidade **de sistema** entram aceitos. Os **instalados pelo usuário** aparecem em destaque, com o nome das Configurações, e só entram na lista se a pessoa confirmar cada um. Motivo: o app pode ser instalado num celular que já está infectado.
+2. **Níveis de alerta, tudo ligado por padrão:**
+   - Depuração por Wi-Fi e serviço de Acessibilidade novo: prioridade alta, sem opção de silenciar.
+   - Opções do desenvolvedor e depuração USB: prioridade normal, com o botão "Eu uso isso de propósito", que silencia só aquele item. As opções do desenvolvedor são ligadas antes da Depuração por Wi-Fi no ataque, por isso são o aviso mais precoce.
+3. **Chave de release:** fica para o E1-10. O Nícolas gera no próprio computador, guarda no gerenciador de senhas com cópia fora do computador e cadastra nos Secrets do GitHub. A chave não passa pelo Claude.
 
 ## Testes de ponta a ponta da etapa
 
