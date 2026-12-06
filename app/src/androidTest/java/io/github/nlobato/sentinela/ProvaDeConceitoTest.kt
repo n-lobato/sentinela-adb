@@ -108,6 +108,11 @@ class ProvaDeConceitoTest {
                 porSettings is Leitura.Ok && porSettings.valor.any { it.componente == componente },
             )
 
+            // E1-02: o nome exibido é o do serviço (android:label no manifesto de teste).
+            val falso = (porSettings as Leitura.Ok).valor.first { it.componente == componente }
+            registrar("F04 rotulo=${falso.rotulo}")
+            assertEquals("Serviço falso de teste", falso.rotulo)
+
             // O AccessibilityManager atualiza de forma assíncrona.
             var porManager = leitor.ler().servicosPorManager
             var tentativas = 0

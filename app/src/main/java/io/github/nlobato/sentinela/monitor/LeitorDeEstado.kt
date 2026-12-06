@@ -1,6 +1,7 @@
 package io.github.nlobato.sentinela.monitor
 
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.content.ComponentName
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -93,9 +94,27 @@ class LeitorDeEstado(private val context: Context) {
         return ServicoAcessibilidade(
             componente = componente,
             pacote = pacote,
-            rotulo = info?.loadLabel(pm)?.toString(),
+            // Nome do serviço como aparece nas Configurações; se não houver, o nome do app.
+            rotulo = rotuloDoServico(componente) ?: info?.loadLabel(pm)?.toString(),
             sistema = info?.let { (it.flags and ApplicationInfo.FLAG_SYSTEM) != 0 },
         )
+    }
+
+    /**
+     * No G7 Power (etapa 0) o relatório mostrava "com.android.systemui.accessibility..."
+     * em vez de "Menu de acessibilidade", porque usava o nome do app.
+     * Quando o serviço não tem nome próprio, o Android devolve o nome do pacote; nesse caso
+     * o resultado é descartado para cair no nome do app.
+     */
+    private fun rotuloDoServico(componente: String): String? {
+        val nome = ComponentName.unflattenFromString(componente) ?: return null
+        return try {
+            @Suppress("DEPRECATION")
+            pm.getServiceInfo(nome, 0).loadLabel(pm).toString()
+                .takeIf { it.isNotBlank() && it != nome.packageName && it != nome.className }
+        } catch (e: PackageManager.NameNotFoundException) {
+            null
+        }
     }
 
     companion object {
