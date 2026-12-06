@@ -66,7 +66,7 @@
       "id": "E1-02",
       "descricao": "Mostrar o nome do serviço como nas Configurações, não o do pacote",
       "criterio_de_aceite": "Emulador mostra 'Serviço falso de teste'; o relatório do G7 Power mostra 'Menu de acessibilidade'",
-      "status": "codificado"
+      "status": "aprovado nos emuladores 11 a 15 (mostra \"Serviço falso de teste\"); falta conferir no G7 Power com a v0.2.0-dev"
     }
   ]
 }
