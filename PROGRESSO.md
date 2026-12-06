@@ -2,6 +2,12 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-06: E1-04 aprovado no aparelho real (v0.3.0-dev, PR #2)
+
+- Configuração inicial com o Menu de acessibilidade desligado; ao ligar, o app mostrou "NOVO: Menu de acessibilidade"; após o aceite, passou para os permitidos.
+- Comportamento mantido: só os serviços ativos na configuração entram na linha de base; um serviço de sistema ligado depois aparece como novo e é aceito uma vez.
+- Observação: o registro de mudanças vive só na memória da tela e some quando o Android recria a tela. Será resolvido pelo histórico persistente (E1-08).
+
 ## 2026-12-06: E1-03 aprovado (PR #1)
 
 - Causa da lista vazia no emulador: o `UiAutomation` que o teste usa para o shell suprime, por padrão, os outros serviços de Acessibilidade. Com `FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES`, o serviço falso aparece no `AccessibilityManager` em 500 ms.

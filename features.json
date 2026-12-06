@@ -78,7 +78,7 @@
       "id": "E1-04",
       "descricao": "Lista permitida com configuração inicial (sistema aceito, instalados pelo usuário confirmados um por um)",
       "criterio_de_aceite": "Serviço fora da lista é marcado como novo; depois de aceito, não é mais; serviço instalado pelo usuário não entra sozinho na proposta",
-      "status": "codificado; testes unitários e instrumentados no PR"
+      "status": "aprovado (emuladores 11 a 15 e G7 Power: \"NOVO: Menu de acessibilidade\" e aceite)"
     }
   ]
 }
