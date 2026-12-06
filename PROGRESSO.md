@@ -2,6 +2,12 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-06: E1-05 aprovado no aparelho real (v0.4.0-dev, PR #3)
+
+- Uma linha por ação, com o novo estado e o nome do serviço. Os pares repetidos sumiram.
+- **Achado importante:** as três mudanças apareceram como "percebido ao voltar". Com o app em segundo plano, os avisos do sistema não foram processados na hora. Hipótese mais provável: o congelamento de apps em segundo plano (padrão desde o Android 14). Na prática, sem serviço em primeiro plano o app não vigia quando não está na tela.
+- Critério adicional para o E1-06: com o serviço ativo, as mudanças devem ser registradas na hora, sem "percebido ao voltar".
+
 ## 2026-12-06: E1-04 aprovado no aparelho real (v0.3.0-dev, PR #2)
 
 - Configuração inicial com o Menu de acessibilidade desligado; ao ligar, o app mostrou "NOVO: Menu de acessibilidade"; após o aceite, passou para os permitidos.

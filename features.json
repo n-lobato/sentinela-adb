@@ -84,7 +84,7 @@
       "id": "E1-05",
       "descricao": "Registrar só mudanças reais: cada aviso relê o estado e compara com a última leitura",
       "criterio_de_aceite": "Uma ação nas Configurações gera um registro, mesmo com avisos duplicados; liga-desliga rápido gera dois",
-      "status": "codificado; testes unitários e instrumentados no PR"
+      "status": "aprovado (emuladores 11 a 15 e G7 Power: uma linha por ação). Observação: no G7 Power as mudanças só foram percebidas ao voltar ao app, o que motiva o E1-06"
     }
   ]
 }
