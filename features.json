@@ -24,7 +24,7 @@
       "id": "F04",
       "descricao": "Listar serviços de Acessibilidade ativos por duas vias (Settings.Secure e AccessibilityManager)",
       "criterio_de_aceite": "Ao ativar o Menu de acessibilidade, ele aparece nas duas listas com nome do app; ao desativar, some",
-      "status": "aprovado no G7 Power pelas duas vias; nos emuladores o AccessibilityManager veio vazio por limitação do teste. As vias escrevem o componente de formas diferentes (nome completo x forma curta)"
+      "status": "aprovado nas duas vias (emuladores 11 a 15 após E1-03, e G7 Power)"
     },
     {
       "id": "F05",
@@ -67,6 +67,12 @@
       "descricao": "Mostrar o nome do serviço como nas Configurações, não o do pacote",
       "criterio_de_aceite": "Emulador mostra 'Serviço falso de teste'; o relatório do G7 Power mostra 'Menu de acessibilidade'",
       "status": "aprovado (emuladores e G7 Power: \"Menu de acessibilidade\")"
+    },
+    {
+      "id": "E1-03",
+      "descricao": "Teste F04 confere as duas vias de Acessibilidade; causa da lista vazia no emulador identificada",
+      "criterio_de_aceite": "Matriz de emuladores verde exigindo o serviço falso no AccessibilityManager e conjuntos iguais nas duas vias",
+      "status": "aprovado (PR #1, 5 de 5 versões; serviço aparece em 500 ms)"
     }
   ]
 }

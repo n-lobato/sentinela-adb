@@ -2,6 +2,12 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-06: E1-03 aprovado (PR #1)
+
+- Causa da lista vazia no emulador: o `UiAutomation` que o teste usa para o shell suprime, por padrão, os outros serviços de Acessibilidade. Com `FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES`, o serviço falso aparece no `AccessibilityManager` em 500 ms.
+- O F04 agora exige o serviço nas duas vias e conjuntos iguais. Verde em Android 11, 12, 13, 14 e 15.
+- Primeira mudança feita por Pull Request, com a matriz de emuladores rodando antes do merge.
+
 ## 2026-12-06: E1-01 e E1-02 aprovados no aparelho real (v0.2.0-dev)
 
 - As duas vias mostram o mesmo componente, na forma completa, e o nome "Menu de acessibilidade".
