@@ -7,6 +7,12 @@
         O bloco <queries> abaixo permite ver apenas os apps que declaram um serviço de
         Acessibilidade, para mostrar o nome deles. Evita pedir QUERY_ALL_PACKAGES.
     -->
+    <!-- E1-06: vigia em primeiro plano, alertas e religar no boot. Continua sem INTERNET. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <queries>
         <intent>
             <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -29,5 +35,23 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".vigia.VigiaService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Monitoramento de segurança local: observa em tempo real se a depuração por Wi-Fi, as opções do desenvolvedor ou os serviços de Acessibilidade mudam, para alertar o usuário sobre possível tomada de controle por malware. Nenhum dado sai do aparelho." />
+        </service>
+
+        <receiver
+            android:name=".vigia.InicioReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

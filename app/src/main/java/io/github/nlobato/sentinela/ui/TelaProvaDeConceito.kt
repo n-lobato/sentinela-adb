@@ -41,6 +41,8 @@ fun TelaProvaDeConceito(
     aoAceitar: (String) -> Unit,
     aoRemover: (String) -> Unit,
     aoRefazerConfiguracao: () -> Unit,
+    vigiaLigada: Boolean,
+    aoAlternarVigia: (Boolean) -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.padding(preenchimento),
@@ -56,6 +58,8 @@ fun TelaProvaDeConceito(
                 )
             }
         }
+
+        item { CartaoVigia(vigiaLigada, aoAlternarVigia) }
 
         item {
             if (listaConfigurada) {

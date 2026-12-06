@@ -21,7 +21,7 @@ Um item por vez. Cada um só começa quando o anterior cumprir o critério de ac
 | E1-03 | Corrigir o teste F04 com a normalização e investigar por que o serviço falso não aparece no `AccessibilityManager` do emulador | F04 passa a conferir as duas vias, ou documenta o motivo de não conseguir | matriz de emuladores verde |
 | E1-04 | Lista permitida guardada no aparelho (preferências privadas do app; ver nota abaixo). Na primeira abertura, o app registra os serviços que já existem como "linha de base" e pede confirmação | Ao ativar um serviço fora da lista, ele é marcado como novo; os da linha de base não | teste instrumentado com o serviço falso |
 | E1-05 | A cada aviso, reler o estado e registrar só o que mudou desde a última leitura (ver nota abaixo) | Uma ação nas Configurações gera **um** registro, não dois ou quatro | teste instrumentado (ligar/desligar por shell) e aparelho real |
-| E1-06 | Serviço em primeiro plano com o observador, notificação fixa discreta e reinício ao ligar o celular | Com o app fechado e a tela apagada por 30 minutos, ligar a Depuração por Wi-Fi ainda gera alerta | aparelho real |
+| E1-06 | Serviço em primeiro plano com o observador, notificação fixa discreta e reinício ao ligar o celular | Com o app fechado e a tela apagada por 30 minutos, ligar a Depuração por Wi-Fi gera registro na hora, **sem** "percebido ao voltar"; depois de reiniciar o celular, a vigia volta sozinha | teste instrumentado e aparelho real |
 | E1-07 | Notificação de alerta com atalho para a tela certa das Configurações | Tocar no alerta abre a Depuração por Wi-Fi ou a lista de Acessibilidade | aparelho real |
 | E1-08 | Histórico local de eventos (Room), visível na tela principal | Os alertas das últimas 24 h aparecem com horário, mesmo depois de reiniciar o celular | aparelho real |
 | E1-09 | Verificação periódica (WorkManager, 15 min) como rede de segurança, que relê o estado e religa o serviço se ele tiver morrido | Matar o processo pelo sistema e esperar: o serviço volta e uma mudança feita nesse intervalo aparece no histórico | aparelho real |
@@ -33,8 +33,8 @@ Um item por vez. Cada um só começa quando o anterior cumprir o critério de ac
 
 ## Pontos técnicos a confirmar antes de codificar
 
-- **Tipo do serviço em primeiro plano.** Desde o Android 14 o serviço precisa declarar um tipo. O candidato é `specialUse`, que na Google Play exige justificativa. Confirmar na documentação atual antes do E1-06.
-- **Início ao ligar o celular.** O Android 15 proíbe iniciar alguns tipos de serviço a partir do `BOOT_COMPLETED`. Confirmar se `specialUse` está liberado.
+- **Tipo do serviço em primeiro plano (confirmado em 6/12/2026):** `specialUse`, com a permissão `FOREGROUND_SERVICE_SPECIAL_USE` e a explicação do uso na propriedade `android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE` do manifesto. A Google Play revisa essa explicação na publicação.
+- **Início ao ligar o celular (confirmado em 6/12/2026):** o Android 15 impede o `BOOT_COMPLETED` de iniciar só seis tipos (`dataSync`, `camera`, `mediaPlayback`, `phoneCall`, `mediaProjection`, `microphone`). O `specialUse` não está entre eles.
 - **Permissão de notificação.** Desde o Android 13 é preciso pedir `POST_NOTIFICATIONS` ao usuário.
 - **Bateria.** Medir o consumo no G7 Power por 24 horas com o serviço ativo. O observador não faz consultas periódicas, então a expectativa é de impacto baixo, mas precisa ser medido.
 
