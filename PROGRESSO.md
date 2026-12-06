@@ -2,6 +2,11 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-06: E1-01 e E1-02 aprovados no aparelho real (v0.2.0-dev)
+
+- As duas vias mostram o mesmo componente, na forma completa, e o nome "Menu de acessibilidade".
+- Avisos duplicados confirmados de novo: cada ação nas Configurações gerou avisos em pares. Reforça o E1-05.
+
 ## 2026-12-06: teste no aparelho real e fim da etapa 0
 
 Aparelho: Motorola G7 Power, LineageOS 22.2 (Android 15, API 35). APK instalado pela página de releases.

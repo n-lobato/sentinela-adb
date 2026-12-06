@@ -60,13 +60,13 @@
       "id": "E1-01",
       "descricao": "Normalizar componentes de Acessibilidade (forma curta e completa são o mesmo serviço)",
       "criterio_de_aceite": "Teste unitário com os dois textos do G7 Power passa; o relatório mostra o mesmo componente nas duas vias",
-      "status": "aprovado no CI (teste unitário); falta conferir no G7 Power"
+      "status": "aprovado (teste unitário e G7 Power: o mesmo componente nas duas vias)"
     },
     {
       "id": "E1-02",
       "descricao": "Mostrar o nome do serviço como nas Configurações, não o do pacote",
       "criterio_de_aceite": "Emulador mostra 'Serviço falso de teste'; o relatório do G7 Power mostra 'Menu de acessibilidade'",
-      "status": "aprovado nos emuladores 11 a 15 (mostra \"Serviço falso de teste\"); falta conferir no G7 Power com a v0.2.0-dev"
+      "status": "aprovado (emuladores e G7 Power: \"Menu de acessibilidade\")"
     }
   ]
 }
