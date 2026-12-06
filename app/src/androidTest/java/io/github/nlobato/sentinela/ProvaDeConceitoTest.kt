@@ -1,13 +1,16 @@
 package io.github.nlobato.sentinela
 
+import android.app.UiAutomation
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.nlobato.sentinela.monitor.Componente
 import io.github.nlobato.sentinela.monitor.LeitorDeEstado
 import io.github.nlobato.sentinela.monitor.Leitura
 import io.github.nlobato.sentinela.monitor.ObservadorDeConfiguracoes
 import io.github.nlobato.sentinela.monitor.Relatorio
+import io.github.nlobato.sentinela.monitor.ServicoAcessibilidade
 import java.util.concurrent.CopyOnWriteArrayList
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -30,8 +33,16 @@ class ProvaDeConceitoTest {
     private val contexto = instrumentacao.targetContext
     private val leitor = LeitorDeEstado(contexto)
 
+    /**
+     * E1-03: por padrão o UiAutomation suprime os outros serviços de Acessibilidade enquanto está
+     * conectado. Era por isso que o serviço falso nunca aparecia no AccessibilityManager do emulador.
+     */
+    private val automacao: UiAutomation by lazy {
+        instrumentacao.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
+    }
+
     private fun shell(comando: String): String {
-        val pfd = instrumentacao.uiAutomation.executeShellCommand(comando)
+        val pfd = automacao.executeShellCommand(comando)
         return ParcelFileDescriptor.AutoCloseInputStream(pfd).bufferedReader().use { it.readText() }.trim()
     }
 
@@ -114,14 +125,24 @@ class ProvaDeConceitoTest {
             assertEquals("Serviço falso de teste", falso.rotulo)
 
             // O AccessibilityManager atualiza de forma assíncrona.
+            fun contem(leitura: Leitura<List<ServicoAcessibilidade>>) =
+                leitura is Leitura.Ok && leitura.valor.any { Componente.mesmoServico(it.componente, componente) }
+
             var porManager = leitor.ler().servicosPorManager
             var tentativas = 0
-            while (tentativas < 20 && !(porManager is Leitura.Ok && porManager.valor.any { it.componente == componente })) {
+            while (tentativas < 20 && !contem(porManager)) {
                 Thread.sleep(500)
                 porManager = leitor.ler().servicosPorManager
                 tentativas++
             }
             registrar("F04 manager=${descreverLista(porManager)} (após ${tentativas * 500} ms)")
+            assertTrue("AccessibilityManager não mostrou o serviço falso após ${tentativas * 500} ms", contem(porManager))
+
+            // As duas vias precisam descrever o mesmo conjunto, já normalizado (E1-01).
+            val conjuntoSettings = (leitor.ler().servicosPorSettings as Leitura.Ok).valor.map { it.componente }.toSet()
+            val conjuntoManager = (porManager as Leitura.Ok).valor.map { it.componente }.toSet()
+            registrar("F04 vias iguais=${conjuntoSettings == conjuntoManager}")
+            assertEquals("As duas vias divergem", conjuntoSettings, conjuntoManager)
         } finally {
             restaurar("secure", "enabled_accessibility_services", originalServicos)
             restaurar("secure", "accessibility_enabled", originalLigada)
@@ -163,7 +184,7 @@ class ProvaDeConceitoTest {
         assertTrue(texto.contains("Android"))
     }
 
-    private fun descreverLista(leitura: Leitura<List<io.github.nlobato.sentinela.monitor.ServicoAcessibilidade>>): String =
+    private fun descreverLista(leitura: Leitura<List<ServicoAcessibilidade>>): String =
         when (leitura) {
             is Leitura.Falha -> "falha (${leitura.motivo})"
             is Leitura.Ok -> if (leitura.valor.isEmpty()) "vazia" else leitura.valor.joinToString { Relatorio.descrever(it) }
