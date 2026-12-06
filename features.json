@@ -1,42 +1,42 @@
 {
   "projeto": "sentinela-adb",
-  "etapa_atual": "0 - prova de conceito",
+  "etapa_atual": "0 concluída; próxima: 1 - MVP de alerta (ver docs/PLANO-ETAPA-1.md)",
   "funcionalidades": [
     {
       "id": "F01",
       "descricao": "Ler se as Opções do desenvolvedor estão ligadas",
       "criterio_de_aceite": "O valor na tela muda ao ligar e desligar as Opções do desenvolvedor no aparelho real",
-      "status": "aprovado nos emuladores 11 a 15; falta aparelho real"
+      "status": "aprovado (emuladores 11 a 15 e G7 Power com Android 15)"
     },
     {
       "id": "F02",
       "descricao": "Ler se a depuração USB está ligada",
       "criterio_de_aceite": "O valor na tela acompanha o interruptor de Depuração USB",
-      "status": "aprovado nos emuladores 11 a 15; falta aparelho real"
+      "status": "aprovado (emuladores 11 a 15 e G7 Power com Android 15)"
     },
     {
       "id": "F03",
       "descricao": "Ler se a depuração sem fio está ligada (Android 11+)",
       "criterio_de_aceite": "Ou o valor acompanha o interruptor, ou a tela mostra o motivo exato do bloqueio. Os dois resultados respondem à pergunta da PoC",
-      "status": "parcial: leitura não é bloqueada (11 a 15), mas o emulador desliga a chave na hora; falta ver o valor LIGADA no aparelho real"
+      "status": "aprovado: leitura não é bloqueada; G7 Power (Android 15) leu LIGADA"
     },
     {
       "id": "F04",
       "descricao": "Listar serviços de Acessibilidade ativos por duas vias (Settings.Secure e AccessibilityManager)",
       "criterio_de_aceite": "Ao ativar o Menu de acessibilidade, ele aparece nas duas listas com nome do app; ao desativar, some",
-      "status": "parcial: Settings.Secure detecta o serviço em 11 a 15; AccessibilityManager devolveu lista vazia em todos"
+      "status": "aprovado no G7 Power pelas duas vias; nos emuladores o AccessibilityManager veio vazio por limitação do teste. As vias escrevem o componente de formas diferentes (nome completo x forma curta)"
     },
     {
       "id": "F05",
       "descricao": "Registrar mudanças em tempo real enquanto o app está aberto (ContentObserver)",
       "criterio_de_aceite": "Cada mudança feita nas configurações gera uma linha com horário no registro ao voltar ao app",
-      "status": "aprovado nos emuladores 11 a 15 (inclusive para a chave da depuração sem fio)"
+      "status": "aprovado (emuladores e G7 Power); avisos chegam duplicados, a etapa 1 precisa agrupar"
     },
     {
       "id": "F06",
       "descricao": "Copiar relatório em texto com as leituras e o registro",
       "criterio_de_aceite": "O texto colado contém versão do Android, fabricante, todas as leituras e o registro",
-      "status": "aprovado nos emuladores 11 a 15"
+      "status": "aprovado (emuladores e G7 Power)"
     },
     {
       "id": "F07",
@@ -54,7 +54,7 @@
       "id": "F09",
       "descricao": "Release com APK baixável direto no celular",
       "criterio_de_aceite": "A página de releases tem o arquivo .apk e ele instala no G7 Power (LineageOS 22.2, Android 15)",
-      "status": "codificado, falta rodar no GitHub"
+      "status": "aprovado: APK instalado no G7 Power pela página de releases"
     }
   ]
 }

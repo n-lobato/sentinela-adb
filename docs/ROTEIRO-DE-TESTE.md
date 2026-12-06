@@ -46,4 +46,4 @@ Antes de começar: anote a versão do Android em Configurações > Sobre o telef
 
 | Aparelho | Android | F01 | F02 | F03 | F04 | F05 | Observações |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| Motorola G7 Power (LineageOS 22.2) | 15 | ok | ok | ok (leu LIGADA) | ok (duas vias) | ok (avisos duplicados) | componente em formatos diferentes nas duas vias; rótulo mostra o pacote |

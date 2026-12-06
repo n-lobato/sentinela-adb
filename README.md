@@ -2,7 +2,7 @@
 
 Alerta precoce para Android quando um app ganha controle da tela pela Acessibilidade ou liga a depuração sem fio, técnica usada por malwares bancários recentes como TZRat, RatHat, RedHook e ToxicPanda.
 
-> **Status: prova de conceito (0.1.0-poc).** Esta versão só mostra o que um app comum consegue ler no Android. Ainda não gera alertas em segundo plano. Veja `docs/ESPECIFICACAO.md`.
+> **Status: etapa 0 (prova de conceito) concluída.** Testada em emuladores Android 11 a 15 e num Android 15 real. Ainda não gera alertas em segundo plano; isso é a etapa 1 (`docs/PLANO-ETAPA-1.md`).
 
 ## O que a prova de conceito faz
 
@@ -41,6 +41,7 @@ Siga `docs/ROTEIRO-DE-TESTE.md`. É preciso um aparelho com Android 11 ou mais n
 - `docs/threat-model.md`: o que o app consegue e não consegue detectar.
 - `features.json`: funcionalidades, critérios de aceite e status.
 - `PROGRESSO.md`: registro das sessões de trabalho.
+- `docs/PLANO-ETAPA-1.md`: plano do MVP de alerta.
 
 ## Referências
 

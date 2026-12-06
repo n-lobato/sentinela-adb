@@ -2,6 +2,22 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-06: teste no aparelho real e fim da etapa 0
+
+Aparelho: Motorola G7 Power, LineageOS 22.2 (Android 15, API 35). APK instalado pela página de releases.
+
+- As quatro leituras funcionaram sem permissão especial. A Depuração por Wi-Fi apareceu como LIGADA, o que o emulador não conseguia mostrar.
+- O observador em tempo real registrou todas as mudanças feitas nas Configurações, no mesmo segundo.
+- O AccessibilityManager listou o Menu de acessibilidade. A lista vazia nos emuladores era limitação do teste, não do Android.
+- Achados que entram na etapa 1:
+  1. `Settings.Secure` grava o componente com o nome completo da classe; o `AccessibilityManager` usa a forma curta (`pacote/.Classe`). Comparar texto puro geraria alerta falso. O teste F04 tem o mesmo defeito.
+  2. O nome exibido é o do pacote (`com.android.systemui...`), não o nome que o usuário vê nas Configurações.
+  3. Uma única ação gera avisos repetidos (dois para a Acessibilidade, pares para a depuração). É preciso agrupar e alertar só quando o estado muda.
+
+**Conclusão da etapa 0:** a ideia se sustenta tecnicamente no Android 11 a 15. O limite continua o do modelo de ameaças: depois que o malware obtém shell pelo ADB, ele pode neutralizar o app.
+
+Observação de produto: a tela "Permitir que ... tenha controle total do seu dispositivo?" é a que os malwares tentam fazer a vítima aceitar. Boa candidata para o modo responsável (etapa 2).
+
 ## 2026-12-05: correções do review do Copilot
 
 - Acessibilidade (geral) ausente passa a ser lida como "desligada".
