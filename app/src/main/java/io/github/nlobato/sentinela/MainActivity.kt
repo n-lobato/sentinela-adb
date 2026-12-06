@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
@@ -81,8 +82,20 @@ class MainActivity : ComponentActivity() {
 
     private fun copiar(texto: String) {
         val clipboard = getSystemService(ClipboardManager::class.java)
-        clipboard?.setPrimaryClip(ClipData.newPlainText("Relatório SentinelaADB", texto))
-        Toast.makeText(this, "Relatório copiado", Toast.LENGTH_SHORT).show()
+        if (clipboard == null) {
+            Toast.makeText(this, "Não foi possível acessar a área de transferência", Toast.LENGTH_LONG).show()
+            return
+        }
+        try {
+            clipboard.setPrimaryClip(ClipData.newPlainText("Relatório SentinelaADB", texto))
+        } catch (e: Exception) {
+            Toast.makeText(this, "Falha ao copiar o relatório: ${e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+            return
+        }
+        // A partir do Android 13 o próprio sistema avisa que algo foi copiado.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            Toast.makeText(this, "Relatório copiado", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun abrir(acao: String) {

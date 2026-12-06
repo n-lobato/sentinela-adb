@@ -143,6 +143,7 @@ class ProvaDeConceitoTest {
             instrumentacao.waitForIdleSync()
             registrar("F05 eventos recebidos=${eventos.toList()}")
             assertTrue("Nenhum aviso de mudança nas opções do desenvolvedor", eventos.contains("Opções do desenvolvedor"))
+            assertTrue("Nenhum aviso de mudança na depuração sem fio", eventos.contains("Depuração sem fio"))
         } finally {
             instrumentacao.runOnMainSync { observador.parar() }
             restaurar("global", chaveDev, originalDev)

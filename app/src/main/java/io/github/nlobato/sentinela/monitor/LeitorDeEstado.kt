@@ -27,20 +27,21 @@ class LeitorDeEstado(private val context: Context) {
         } else {
             Leitura.Falha("A depuração sem fio só existe a partir do Android 11")
         },
-        acessibilidadeLigada = lerSecure(Settings.Secure.ACCESSIBILITY_ENABLED),
+        acessibilidadeLigada = lerSecure(Settings.Secure.ACCESSIBILITY_ENABLED, ausenteSignificaDesligada = true),
         servicosPorSettings = lerServicosPorSettings(),
         servicosPorManager = lerServicosPorManager(),
     )
 
     /**
      * Em aparelhos onde a opção nunca foi ligada, a chave simplesmente não existe.
-     * Os testes em emulador (Android 11 a 15) mostraram isso para as opções do desenvolvedor.
+     * Os testes em emulador (Android 11 a 15) mostraram isso para as opções do desenvolvedor,
+     * e o mesmo pode acontecer com a Acessibilidade em aparelho que nunca a usou.
      */
     private fun lerGlobal(chave: String, ausenteSignificaDesligada: Boolean = false): Leitura<Boolean> =
         interpretar(chave, ausenteSignificaDesligada) { Settings.Global.getString(resolver, chave) }
 
-    private fun lerSecure(chave: String): Leitura<Boolean> =
-        interpretar(chave) { Settings.Secure.getString(resolver, chave) }
+    private fun lerSecure(chave: String, ausenteSignificaDesligada: Boolean = false): Leitura<Boolean> =
+        interpretar(chave, ausenteSignificaDesligada) { Settings.Secure.getString(resolver, chave) }
 
     private fun interpretar(
         chave: String,

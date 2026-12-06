@@ -2,6 +2,14 @@
 
 Registro curto de cada sessão de trabalho. A mais recente fica no topo.
 
+## 2026-12-05: correções do review do Copilot
+
+- Acessibilidade (geral) ausente passa a ser lida como "desligada".
+- Cópia do relatório trata falha e não duplica o aviso do sistema no Android 13+.
+- F05 passa a exigir o aviso da depuração sem fio.
+- Testes em emuladores também rodam em Pull Requests; ações do Actions atualizadas.
+- Adiados: chave de release nos Secrets (antes da etapa 1) e exigência sobre o AccessibilityManager (falta entender por que volta vazio).
+
 ## 2026-12-05: resultados dos emuladores (Android 11, 12, 13, 14 e 15)
 
 Resultado idêntico nas cinco versões:
